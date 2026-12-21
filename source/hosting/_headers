@@ -1,0 +1,16 @@
+# Security headers for Netlify and Cloudflare Pages (this file is read automatically).
+# GitHub Pages ignores this file; the page still works there.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+/index.html
+  Cache-Control: no-cache
+
+/*.png
+  Cache-Control: public, max-age=604800
