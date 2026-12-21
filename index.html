@@ -1612,7 +1612,7 @@ const listOf = i => results ? results[LISTS[i].key] : [];
 
 function renderLists(){
   if (!results) return;
-  const q = $('q').value.trim().toLowerCase();
+  const q = $('q').value.trim().replace(/^@+/, '').toLowerCase();   // "@name" works too, as names appear in the PDFs
   [1, 2, 3].forEach(i => {
     const all = listOf(i), none = LISTS[i].none;
     const items = q ? all.filter(x => x.toLowerCase().includes(q)) : all;
