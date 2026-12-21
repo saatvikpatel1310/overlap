@@ -764,6 +764,7 @@ const $ = id => document.getElementById(id);
 const state = { following: [], followers: [], pending: [] };   // lists: [{name, names, owner}]; pending: files we couldn't classify
 let results = null;
 const fmt = n => n.toLocaleString('en-US');
+const accounts = n => fmt(n) + (n === 1 ? ' account' : ' accounts');
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const namesOf = kind => dedupe(state[kind].flatMap(f => f.names));
 const ownerName = () => { for (const k of ['following','followers']) for (const f of state[k]) if (f.owner) return f.owner; return null; };
@@ -855,15 +856,15 @@ function render(scroll){
   $('cA').classList.toggle('on', aOn); $('cB').classList.toggle('on', bOn);
 
   const hint = (id, on) => { $(id).className = 'region ' + id.slice(1).toLowerCase() + (on ? ' on' : ''); };
-  $('tA').textContent = aOn ? fmt(A.length) + ' accounts' : 'following.html';
-  $('tB').textContent = bOn ? fmt(B.length) + ' accounts' : 'followers.html';
+  $('tA').textContent = aOn ? accounts(A.length) : 'following.html';
+  $('tB').textContent = bOn ? accounts(B.length) : 'followers.html';
   results = both ? compare(B, A) : null;
 
   if (both) {
-    const region = (n, cap, list, label) => `<button type="button" class="rgo" data-list="${list}" aria-label="Show ${fmt(n)} ${label}"></button><span class="num">${fmt(n)}</span><span class="cap">${cap}</span>`;
-    $('rL').innerHTML = region(results.notBack.length, 'don’t follow you back', 1, 'accounts that don’t follow you back');
-    $('rM').innerHTML = region(results.mutual.length, 'follow each other', 3, 'accounts that follow each other');
-    $('rR').innerHTML = region(results.fans.length, 'you don’t follow back', 2, 'accounts you don’t follow back');
+    const region = (n, cap, list, one, many) => `<button type="button" class="rgo" data-list="${list}" aria-label="Show ${fmt(n)} ${n === 1 ? one : many}"></button><span class="num">${fmt(n)}</span><span class="cap">${cap}</span>`;
+    $('rL').innerHTML = region(results.notBack.length, 'don’t follow you back', 1, 'account that doesn’t follow you back', 'accounts that don’t follow you back');
+    $('rM').innerHTML = region(results.mutual.length, 'follow each other', 3, 'account that follows you back', 'accounts that follow each other');
+    $('rR').innerHTML = region(results.fans.length, 'you don’t follow back', 2, 'account you don’t follow back', 'accounts you don’t follow back');
     hint('rL', true); hint('rM', true); hint('rR', true);
     [['rL', results.notBack.length], ['rM', results.mutual.length], ['rR', results.fans.length]].forEach(([id, n]) => $(id).style.setProperty('--len', String(fmt(n).length)));
   } else {
@@ -877,7 +878,7 @@ function render(scroll){
     const li = $(id), files = state[kind];
     li.className = files.length ? 'ok' : '';
     li.innerHTML = `<span class="dot"></span><span class="who">${label}</span>` + (files.length
-      ? `<span class="what"><span class="fn">${esc(files.map(f => f.name).join(', '))}</span><span class="ct">${fmt(n)} accounts</span></span><button class="rm" type="button" data-kind="${kind}" aria-label="Remove ${label} file">Remove</button>`
+      ? `<span class="what"><span class="fn">${esc(files.map(f => f.name).join(', '))}</span><span class="ct">${accounts(n)}</span></span><button class="rm" type="button" data-kind="${kind}" aria-label="Remove ${label} file">Remove</button>`
       : `<span class="what"><span class="fn">${waiting}</span></span>`);
   };
   slot('sA', 'following', 'Following', 'Waiting for following.html', A.length);
@@ -887,7 +888,7 @@ function render(scroll){
   if (both) { v.removeAttribute('aria-hidden'); } else { v.setAttribute('aria-hidden', 'true'); delete v.dataset.hover; v.style.cursor = ''; }
   $('vhint').hidden = !both;
   $('ask').innerHTML = state.pending.map((q, i) =>
-    `<div class="q"><span class="t">Which list is <b>${esc(q.name)}</b>? It has ${fmt(q.names.length)} accounts.</span>` +
+    `<div class="q"><span class="t">Which list is <b>${esc(q.name)}</b>? It has ${accounts(q.names.length)}.</span>` +
     `<button class="btn small ghost" type="button" data-pick="following" data-i="${i}">Following</button>` +
     `<button class="btn small ghost" type="button" data-pick="followers" data-i="${i}">Followers</button>` +
     `<button class="rm" type="button" data-pick="skip" data-i="${i}" style="background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px;padding:0 8px">Skip</button></div>`).join('');
@@ -958,7 +959,7 @@ async function copyNames(i, btn){
   try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = legacyCopy(text); }
   const before = btn.dataset.label || btn.textContent; btn.dataset.label = before;
   btn.textContent = ok ? 'Copied' : 'Couldn’t copy';
-  $('live').textContent = ok ? `Copied ${fmt(names.length)} names.` : 'Couldn’t copy. Use CSV instead.';
+  $('live').textContent = ok ? `Copied ${fmt(names.length)} ${names.length === 1 ? 'name' : 'names'}.` : 'Couldn’t copy. Use CSV instead.';
   clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = before; }, 1800);
 }
 
@@ -990,7 +991,7 @@ async function drawCard(theme){
   x.font = `700 46px ${D}`; x.fillStyle = P.rasp; x.fillText('Following', ax, 528);
   x.fillStyle = P.blue; x.fillText('Followers', bx, 528);
   x.font = `500 28px ${T}`; x.fillStyle = P.muted;
-  x.fillText(fmt(namesOf('following').length) + ' accounts', ax, 568); x.fillText(fmt(namesOf('followers').length) + ' accounts', bx, 568);
+  x.fillText(accounts(namesOf('following').length), ax, 568); x.fillText(accounts(namesOf('followers').length), bx, 568);
   x.fillStyle = P.fa; x.beginPath(); x.arc(ax, cy, R, 0, 7); x.fill();
   x.globalCompositeOperation = P.blend; x.fillStyle = P.fb; x.beginPath(); x.arc(bx, cy, R, 0, 7); x.fill();
   x.globalCompositeOperation = 'source-over';
