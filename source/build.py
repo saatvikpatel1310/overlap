@@ -18,8 +18,9 @@ assert '{{' not in re.sub(r'<script>.*?</script>', '', out, flags=re.S)[:2000000
 
 # ---- publishing options (set as environment variables when building) ----
 #   SITE_URL=https://your-site.com/   full address where the files will live (for link previews)
+#                                     defaults to the live site; set it to an empty value to leave it out
 #   CONTACT=you@example.com           or https://... : adds a "Report a problem" link (left out when empty)
-site = os.environ.get('SITE_URL', '').strip()
+site = os.environ.get('SITE_URL', 'https://get-overlap.vercel.app/').strip()
 if site and not site.endswith('/'): site += '/'
 if site and not re.match(r'https://', site): raise SystemExit('SITE_URL must start with https://')
 out = out.replace('{{SITE}}', site)
