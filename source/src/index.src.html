@@ -663,7 +663,7 @@ function classify(name, text){
   const first = (text.split(/\r?\n/, 40).map(x => x.trim()).find(Boolean) || '');
   return hit(title) || (first.length < 40 && !first.includes('<') ? hit(first) : null) || hit(name);
 }
-const NOT_A_LIST = /(pending|recent|blocked|removed|close_friends|hashtag|unfollowed|request|suggestion)/i;
+const NOT_A_LIST = /(pending|recent|blocked|removed|close_friends|hashtag|unfollowed|request|suggestion|restricted|favorit|hide_story)/i;
 function compare(followers, following){
   const f = new Set(followers.map(x => x.toLowerCase())), g = new Set(following.map(x => x.toLowerCase()));
   const az = (a, b) => a.localeCompare(b, 'en', {sensitivity:'base'});
