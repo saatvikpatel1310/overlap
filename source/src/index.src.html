@@ -1174,6 +1174,8 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 function applyTheme(t){
   document.documentElement.dataset.theme = t;
   $('theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  // the browser bar follows the chosen theme, not only the system setting
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = t === 'dark' ? '#0D1020' : '#F4F5FA'; });
 }
 $('theme').onclick = () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
