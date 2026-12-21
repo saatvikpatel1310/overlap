@@ -114,7 +114,7 @@ Instagram buries the export several menus deep, so Overlap includes a full walkt
 
 ### On your phone, in light or dark
 
-<img src="docs/screenshots/mobile.png" alt="Four phone screenshots: the filled diagram and the results list, each in light and dark mode." width="100%">
+<img src="docs/screenshots/mobile.png" alt="Four phone screenshots: the home page and the filled diagram in light mode, then the filled diagram and the results list in dark mode." width="100%">
 
 ### Before you add anything
 
@@ -245,31 +245,27 @@ Each list is then sorted with `localeCompare` (case-insensitive). Thousands of a
 
 ## Project structure
 
+The repository root *is* the deployed site. The source that builds it lives in `source/`.
+
 ```text
 overlap/
-├── index.html             # The entire app: built, self-contained (~2 MB, fonts, libraries and images inlined)
-├── og-image.png           # 1200×630 link-preview image
-├── apple-touch-icon.png   # iOS home-screen icon
-├── LICENSES.txt           # Third-party licence notices (jsPDF, fflate, fonts…)
-├── vercel.json            # Security and caching headers for Vercel
-├── .vercelignore          # Keeps the source zip, docs and helper files off the live site
-├── run.py                 # One-command local server that opens the app in your browser
-├── overlap-source.zip     # Full source: see "Build from source"
-└── docs/screenshots/      # Images used in this README
-```
-
-Inside `overlap-source.zip`:
-
-```text
-overlap-source/
-├── src/index.src.html     # The page: markup, styles and all app logic, with {{PLACEHOLDERS}}
-├── guide.py               # The "Get your files" guide as structured data, rendered to HTML
-├── guide/01–30.webp       # Annotated guide screenshots (personal details redacted)
-├── build.py               # Inlines everything into dist/index.html
-├── make_assets.py         # Renders favicon, touch icon and OG image with Playwright
-├── assets/                # Generated icons and preview image
-├── hosting/               # vercel.json and _headers (Netlify / Cloudflare Pages)
-└── package.json           # jsPDF, fflate and font packages
+├── index.html               # The entire app: built, self-contained (~2 MB, fonts, libraries and images inlined)
+├── og-image.png             # 1200×630 link-preview image
+├── apple-touch-icon.png     # iOS home-screen icon
+├── LICENSES.txt             # Third-party licence notices (jsPDF, fflate, fonts…)
+├── vercel.json              # Security and caching headers for Vercel
+├── .vercelignore            # Keeps source/, docs/ and helper files off the live site
+├── run.py                   # One-command local server that opens the app in your browser
+├── docs/screenshots/        # Images used in this README
+└── source/
+    ├── src/index.src.html   # The page: markup, styles and all app logic, with {{PLACEHOLDERS}}
+    ├── guide.py             # The "Get your files" guide as structured data, rendered to HTML
+    ├── guide/01–30.webp     # Annotated guide screenshots (personal details redacted)
+    ├── build.py             # Inlines everything into dist/index.html
+    ├── make_assets.py       # Renders favicon, touch icon and OG image with Playwright
+    ├── assets/              # Generated icons and preview image
+    ├── hosting/             # vercel.json and _headers (Netlify / Cloudflare Pages)
+    └── package.json         # jsPDF, fflate and the two font packages
 ```
 
 ## Run it locally
@@ -291,27 +287,30 @@ python run.py        # or: python3 run.py  /  py run.py on Windows
 Requirements: **Node.js** (for the npm packages) and **Python 3**.
 
 ```bash
-unzip overlap-source.zip && cd overlap-source
+cd source
 npm install
-python build.py            # writes dist/index.html, LICENSES.txt, vercel.json, _headers and images
+python build.py            # writes dist/: index.html, LICENSES.txt, vercel.json, _headers and images
+cp dist/index.html ..      # publish: the repo root is the deployed site
 ```
+
+The build is deterministic: building an unchanged `source/` reproduces the committed `index.html` byte for byte.
 
 Two optional environment variables customise the build:
 
 | Variable | Effect |
 |---|---|
-| `SITE_URL` | Full `https://` address of the deployed site. Adds the canonical link, `og:url`, and absolute `og:image` / `twitter:image` URLs so link previews work. |
+| `SITE_URL` | Full `https://` address of the deployed site. Adds the canonical link, `og:url`, and absolute `og:image` / `twitter:image` URLs so link previews work. Defaults to `https://get-overlap.vercel.app/`; set it to an empty value to leave these tags out. |
 | `CONTACT` | An email address or `https://` link. Adds a “Report a problem” link to the footer and privacy page. |
 
 ```bash
 # macOS / Linux
-SITE_URL=https://get-overlap.vercel.app/ python3 build.py
+SITE_URL=https://your-domain.example/ python3 build.py
 
 # Windows PowerShell
-$env:SITE_URL="https://get-overlap.vercel.app/"; python build.py
+$env:SITE_URL="https://your-domain.example/"; python build.py
 ```
 
-To change something, edit `src/index.src.html` (page, styles, logic) or `guide.py` (guide text), then build again. `make_assets.py` redraws the icons and preview image (needs Playwright).
+To change something, edit `source/src/index.src.html` (page, styles, logic) or `source/guide.py` (guide text), then build again. `make_assets.py` redraws the icons and preview image (needs Playwright).
 
 ## Deploy
 
@@ -319,7 +318,7 @@ Overlap is plain static files, so it runs on any host.
 
 **Vercel** (what the live site uses):
 
-1. Put the built files at the top level of a GitHub repository (this repo is already laid out that way).
+1. Put the built files at the top level of a GitHub repository. This repo is already laid out that way, and `.vercelignore` keeps `source/` and `docs/` off the live site.
 2. In Vercel: **Add New → Project**, import the repository, set **Framework Preset** to **Other**, and leave the build command and output directory empty.
 3. Deploy. `vercel.json` adds these headers:
 
@@ -345,6 +344,8 @@ Any current version of **Chrome, Edge, Firefox or Safari**, on desktop and mobil
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans): SIL Open Font License 1.1
 
 Full licence texts are in [`LICENSES.txt`](LICENSES.txt) and are also embedded at the top of `index.html`.
+
+Overlap’s own code doesn’t have an open-source licence yet, so all rights are reserved.
 
 Overlap is not affiliated with, or endorsed by, Instagram or Meta. *Instagram* is a trademark of Meta Platforms, Inc.
 
