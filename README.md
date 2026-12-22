@@ -36,6 +36,7 @@ Drop in the zip Instagram gives you. Overlap compares your followers and followi
 - [Build from source](#build-from-source)
 - [Deploy](#deploy)
 - [Browser support](#browser-support)
+- [Contributing](#contributing)
 - [License](#license)
 - [Author](#author)
 
@@ -243,6 +244,7 @@ overlap/
 ├── og-image.png             # 1200×630 link-preview image
 ├── apple-touch-icon.png     # iOS home-screen icon
 ├── LICENSE                  # Proprietary licence: all rights reserved
+├── CONTRIBUTING.md          # How to report a bug and run Overlap locally
 ├── NOTICE                   # Third-party licences, generated from node_modules by the build
 ├── vercel.json              # Security and caching headers for Vercel
 ├── .vercelignore            # Keeps source/, docs/ and helper files off the live site
@@ -329,6 +331,10 @@ Overlap is plain static files, so it runs on any host.
 ## Browser support
 
 Any current version of **Chrome, Edge, Firefox or Safari**, on desktop and mobile. The layout uses modern CSS (`color-mix()`, container query units, `:focus-visible`, `<dialog>`), so very old browsers will look plainer but still load your files. Drag-and-drop of whole folders needs a desktop browser. On phones, use **Choose files** and pick the zip.
+
+## Contributing
+
+The code isn’t open source, but bug reports and ideas are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains what makes a useful report and how to run and build Overlap locally.
 
 ## License
 
