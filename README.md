@@ -8,16 +8,6 @@
 
 Drop in the zip Instagram gives you. Overlap compares your followers and following entirely in your browser and gives you clean PDFs, CSVs and a shareable card. Nothing is uploaded, and the page is locked so it *can’t* make network requests.
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-get--overlap.vercel.app-D81B60?style=for-the-badge&logo=vercel&logoColor=white)](https://get-overlap.vercel.app/)
-
-![Network requests: zero](https://img.shields.io/badge/network%20requests-0-2B59FF?style=flat-square)
-![Single file](https://img.shields.io/badge/ships%20as-one%20HTML%20file-12172B?style=flat-square)
-![Works offline](https://img.shields.io/badge/works-offline-4B1D96?style=flat-square)
-![No frameworks](https://img.shields.io/badge/framework-none%20(vanilla%20JS)-586079?style=flat-square)
-![Accounts needed](https://img.shields.io/badge/accounts%20needed-none-D81B60?style=flat-square)
-
-[**Try it live**](https://get-overlap.vercel.app/) · [How it works](#how-it-works) · [Privacy model](#privacy-model) · [Run it locally](#run-it-locally) · [Build from source](#build-from-source)
-
 </div>
 
 <br>
