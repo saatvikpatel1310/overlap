@@ -35,18 +35,19 @@ if contact:
 else:
     out = out.replace('{{CONTACT_FOOTER}}', '').replace('{{CONTACT_SECTION}}', '')
 
-# ---- licence notices travel inside the page ----
-def lic(path): return (nm/path).read_text(encoding='utf-8').strip().replace('--', '- -')
-notices = [('jsPDF (MIT)', 'jspdf/LICENSE'), ('fflate (MIT)', 'fflate/LICENSE'), ('fast-png, bundled in jsPDF (MIT)', 'fast-png/LICENSE'), ('iobuffer, bundled in jsPDF (MIT)', 'iobuffer/LICENSE'), ('pako, bundled in jsPDF (MIT and zlib)', 'pako/LICENSE'), ('@babel/runtime, bundled in jsPDF (MIT)', '@babel/runtime/LICENSE'),
-           ('Bricolage Grotesque (SIL Open Font Licence 1.1)', '@fontsource-variable/bricolage-grotesque/LICENSE'), ('Instrument Sans (SIL Open Font Licence 1.1)', '@fontsource-variable/instrument-sans/LICENSE')]
-lic_text = '\n\n'.join(f'===== {n} =====\n{lic(f)}' for n, f in notices)
-out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!--\nOverlap includes the following open-source software and fonts.\n\n' + lic_text + '\n-->', 1) if out.startswith('<!DOCTYPE html>') else out
-LICENSES_TXT = 'Overlap includes the following open-source software and fonts.\n\n' + lic_text.replace('- -', '--') + '\n'
+# ---- licence: LICENSE (repo root) and NOTICE (generated from node_modules) travel with the page ----
+import notices
+LICENSE_TXT = (b.parent/'LICENSE').read_text(encoding='utf-8').replace('\r\n', '\n').strip() + '\n'
+NOTICE_TXT = notices.build()
+comment = LICENSE_TXT + '\n' + '=' * 79 + '\nNOTICE\n' + '=' * 79 + '\n\n' + NOTICE_TXT
+assert not re.search(r'-->|--!>|<!--', comment), 'licence text would end the HTML comment early'
+out = out.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!--\n' + comment + '\n-->', 1) if out.startswith('<!DOCTYPE html>') else out
 left = [m for m in re.findall(r'\{\{[A-Z_0-9]+\}\}', re.sub(r'<script>.*?</script>', '', out, flags=re.S))]
 assert not left, left
 dest = b/'dist'; dest.mkdir(exist_ok=True)
 (dest/'index.html').write_text(out, encoding='utf-8')
-(dest/'LICENSES.txt').write_text(LICENSES_TXT, encoding='utf-8')
+(dest/'LICENSE').write_text(LICENSE_TXT, encoding='utf-8')
+(dest/'NOTICE').write_text(NOTICE_TXT, encoding='utf-8')
 for h in ['_headers', 'vercel.json']: (dest/h).write_text((b/'hosting'/h).read_text(encoding='utf-8'), encoding='utf-8')
 for f in ['og-image.png', 'apple-touch-icon.png']: shutil.copy(b/'assets'/f, dest/f)
 if (b/'run.py').exists(): shutil.copy(b/'run.py', dest/'run.py')

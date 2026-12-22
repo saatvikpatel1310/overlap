@@ -9,6 +9,12 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
 
+/LICENSE
+  Content-Type: text/plain; charset=utf-8
+
+/NOTICE
+  Content-Type: text/plain; charset=utf-8
+
 /index.html
   Cache-Control: no-cache
 

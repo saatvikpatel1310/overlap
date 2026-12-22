@@ -36,7 +36,7 @@ Drop in the zip Instagram gives you. Overlap compares your followers and followi
 - [Build from source](#build-from-source)
 - [Deploy](#deploy)
 - [Browser support](#browser-support)
-- [Credits and licences](#credits-and-licences)
+- [License](#license)
 - [Author](#author)
 
 ---
@@ -242,7 +242,8 @@ overlap/
 ├── index.html               # The entire app: built, self-contained (~2 MB, fonts, libraries and images inlined)
 ├── og-image.png             # 1200×630 link-preview image
 ├── apple-touch-icon.png     # iOS home-screen icon
-├── LICENSES.txt             # Third-party licence notices (jsPDF, fflate, fonts…)
+├── LICENSE                  # Proprietary licence: all rights reserved
+├── NOTICE                   # Third-party licences, generated from node_modules by the build
 ├── vercel.json              # Security and caching headers for Vercel
 ├── .vercelignore            # Keeps source/, docs/ and helper files off the live site
 ├── run.py                   # One-command local server that opens the app in your browser
@@ -252,6 +253,7 @@ overlap/
     ├── guide.py             # The "Get your files" guide as structured data, rendered to HTML
     ├── guide/01–30.webp     # Annotated guide screenshots (personal details redacted)
     ├── build.py             # Inlines everything into dist/index.html
+    ├── notices.py           # Generates NOTICE from the licence files in node_modules
     ├── make_assets.py       # Renders favicon, touch icon and OG image with Playwright
     ├── assets/              # Generated icons and preview image
     ├── hosting/             # vercel.json and _headers (Netlify / Cloudflare Pages)
@@ -279,7 +281,7 @@ Requirements: **Node.js** (for the npm packages) and **Python 3**.
 ```bash
 cd source
 npm install
-python build.py            # writes dist/: index.html, LICENSES.txt, vercel.json, _headers and images
+python build.py            # writes dist/: index.html, LICENSE, NOTICE, vercel.json, _headers and images
 cp dist/index.html ..      # publish: the repo root is the deployed site
 ```
 
@@ -328,14 +330,13 @@ Overlap is plain static files, so it runs on any host.
 
 Any current version of **Chrome, Edge, Firefox or Safari**, on desktop and mobile. The layout uses modern CSS (`color-mix()`, container query units, `:focus-visible`, `<dialog>`), so very old browsers will look plainer but still load your files. Drag-and-drop of whole folders needs a desktop browser. On phones, use **Choose files** and pick the zip.
 
-## Credits and licences
+## License
 
-- [jsPDF](https://github.com/parallax/jsPDF) and [fflate](https://github.com/101arrowz/fflate): MIT
-- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans): SIL Open Font License 1.1
+Copyright © 2026 Saatvik Patel. All rights reserved.
 
-Full licence texts are in [`LICENSES.txt`](LICENSES.txt) and are also embedded at the top of `index.html`.
+Overlap is not open source. The code is public so you can read it. You may use the [live site](https://get-overlap.vercel.app/) and the official `index.html` from this repository for your own personal, non-commercial use. Copying, modifying, redistributing or reusing the code needs written permission. See [LICENSE](LICENSE) for the full terms.
 
-Overlap’s own code doesn’t have an open-source licence yet, so all rights are reserved.
+Overlap bundles [jsPDF](https://github.com/parallax/jsPDF), [fflate](https://github.com/101arrowz/fflate) (and the libraries inside jsPDF) and the typefaces [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans). They remain under their own licences, which are reproduced in full in [NOTICE](NOTICE) and at the top of `index.html`.
 
 Overlap is not affiliated with, or endorsed by, Instagram or Meta. *Instagram* is a trademark of Meta Platforms, Inc.
 
